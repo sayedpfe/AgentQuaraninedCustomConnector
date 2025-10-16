@@ -1,0 +1,435 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Power Virtual Agents Bot Management Connector",
+    "description": "Custom connector for managing Power Virtual Agents bot quarantine status via Power Platform API. Requires delegated permissions to manage bots in your organization.",
+    "version": "1.0"
+  },
+  "host": "api.powerplatform.com",
+  "basePath": "/copilotstudio",
+  "schemes": [
+    "https"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/environments/{environmentId}/bots/{botId}/api/botQuarantine": {
+      "get": {
+        "tags": [
+          "Bot Management"
+        ],
+        "operationId": "GetBotQuarantineStatus",
+        "x-ms-visibility": "important",
+        "summary": "Get Bot Quarantine Status",
+        "description": "Retrieves the current quarantine status of a Power Virtual Agents bot. Returns whether the bot is quarantined and related details.",
+        "parameters": [
+          {
+            "name": "environmentId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "x-ms-summary": "Environment ID",
+            "description": "The unique identifier of the Power Platform environment containing the bot.",
+            "x-ms-url-encoding": "single"
+          },
+          {
+            "name": "botId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "x-ms-summary": "Bot ID",
+            "description": "The unique identifier of the Power Virtual Agents bot.",
+            "x-ms-url-encoding": "single"
+          },
+          {
+            "name": "api-version",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "default": "2022-03-01-preview",
+            "x-ms-summary": "API Version",
+            "description": "The API version to use for this operation..",
+            "x-ms-url-encoding": "single"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Bot quarantine status retrieved successfully",
+            "schema": {
+              "$ref": "#/definitions/BotQuarantineStatus"
+            },
+            "examples": {
+              "application/json": {
+                "isQuarantined": false,
+                "quarantineReason": null,
+                "quarantineDate": null,
+                "lastModified": "2024-10-03T10:30:00Z"
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request - invalid parameters",
+            "schema": {
+              "$ref": "#/definitions/ApiError"
+            }
+          },
+          "401": {
+            "description": "Unauthorized - missing or invalid token",
+            "schema": {
+              "$ref": "#/definitions/ApiError"
+            }
+          },
+          "403": {
+            "description": "Forbidden - insufficient permissions",
+            "schema": {
+              "$ref": "#/definitions/ApiError"
+            }
+          },
+          "404": {
+            "description": "Bot not found",
+            "schema": {
+              "$ref": "#/definitions/ApiError"
+            }
+          },
+          "429": {
+            "description": "Too many requests (throttled)",
+            "schema": {
+              "$ref": "#/definitions/ApiError"
+            }
+          },
+          "500": {
+            "description": "Server error",
+            "schema": {
+              "$ref": "#/definitions/ApiError"
+            }
+          }
+        }
+      }
+    },
+    "/environments/{environmentId}/bots/{botId}/api/botQuarantine/SetAsUnquarantined": {
+      "post": {
+        "tags": [
+          "Bot Management"
+        ],
+        "operationId": "SetBotAsUnQuarantined",
+        "x-ms-visibility": "important",
+        "summary": "Set Bot As Unquarantined",
+        "description": "Quarantines a Power Virtual Agents bot, preventing it from being used by end users. Optionally specify a reason for quarantining.",
+        "parameters": [
+          {
+            "name": "environmentId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "x-ms-summary": "Environment ID",
+            "description": "The unique identifier of the Power Platform environment containing the bot.",
+            "x-ms-url-encoding": "single"
+          },
+          {
+            "name": "botId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "x-ms-summary": "Bot ID",
+            "description": "The unique identifier of the Power Virtual Agents bot.",
+            "x-ms-url-encoding": "single"
+          },
+          {
+            "name": "api-version",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "default": "2022-03-01-preview",
+            "x-ms-summary": "API Version",
+            "description": "The API version to use for this operation..",
+            "x-ms-url-encoding": "single"
+          },
+          {
+            "name": "quarantineDetails",
+            "in": "body",
+            "required": false,
+            "schema": {
+              "$ref": "#/definitions/QuarantineDetails"
+            },
+            "x-ms-summary": "Quarantine Details",
+            "description": "Optional details about why the bot is being quarantined."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Bot quarantined successfully",
+            "schema": {
+              "$ref": "#/definitions/BotQuarantineStatus"
+            }
+          },
+          "400": {
+            "description": "Bad request - invalid parameters",
+            "schema": {
+              "$ref": "#/definitions/ApiError"
+            }
+          },
+          "401": {
+            "description": "Unauthorized - missing or invalid token",
+            "schema": {
+              "$ref": "#/definitions/ApiError"
+            }
+          },
+          "403": {
+            "description": "Forbidden - insufficient permissions",
+            "schema": {
+              "$ref": "#/definitions/ApiError"
+            }
+          },
+          "404": {
+            "description": "Bot not found",
+            "schema": {
+              "$ref": "#/definitions/ApiError"
+            }
+          },
+          "409": {
+            "description": "Bot is already quarantined",
+            "schema": {
+              "$ref": "#/definitions/ApiError"
+            }
+          },
+          "429": {
+            "description": "Too many requests (throttled)",
+            "schema": {
+              "$ref": "#/definitions/ApiError"
+            }
+          },
+          "500": {
+            "description": "Server error",
+            "schema": {
+              "$ref": "#/definitions/ApiError"
+            }
+          }
+        }
+      }
+    },
+    "/environments/{environmentId}/bots/{botId}/api/botQuarantine/SetAsQuarantined": {
+      "post": {
+        "tags": [
+          "Bot Management"
+        ],
+        "operationId": "SetBotAsQuarantined",
+        "x-ms-visibility": "important",
+        "summary": "Set Bot As Quarantined",
+        "description": "Removes quarantine from a Power Virtual Agents bot, allowing it to be used by end users again.",
+        "parameters": [
+          {
+            "name": "environmentId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "x-ms-summary": "Environment ID",
+            "description": "The unique identifier of the Power Platform environment containing the bot.",
+            "x-ms-url-encoding": "single"
+          },
+          {
+            "name": "botId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "x-ms-summary": "Bot ID",
+            "description": "The unique identifier of the Power Virtual Agents bot.",
+            "x-ms-url-encoding": "single"
+          },
+          {
+            "name": "api-version",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "default": "2022-03-01-preview",
+            "x-ms-summary": "API Version",
+            "description": "The API version to use for this operation..",
+            "x-ms-url-encoding": "single"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Bot unquarantined successfully",
+            "schema": {
+              "$ref": "#/definitions/BotQuarantineStatus"
+            }
+          },
+          "400": {
+            "description": "Bad request - invalid parameters",
+            "schema": {
+              "$ref": "#/definitions/ApiError"
+            }
+          },
+          "401": {
+            "description": "Unauthorized - missing or invalid token",
+            "schema": {
+              "$ref": "#/definitions/ApiError"
+            }
+          },
+          "403": {
+            "description": "Forbidden - insufficient permissions",
+            "schema": {
+              "$ref": "#/definitions/ApiError"
+            }
+          },
+          "404": {
+            "description": "Bot not found",
+            "schema": {
+              "$ref": "#/definitions/ApiError"
+            }
+          },
+          "409": {
+            "description": "Bot is not currently quarantined",
+            "schema": {
+              "$ref": "#/definitions/ApiError"
+            }
+          },
+          "429": {
+            "description": "Too many requests (throttled)",
+            "schema": {
+              "$ref": "#/definitions/ApiError"
+            }
+          },
+          "500": {
+            "description": "Server error",
+            "schema": {
+              "$ref": "#/definitions/ApiError"
+            }
+          }
+        }
+      }
+    },
+    "/All/All/ReadWrite": {}
+  },
+  "definitions": {
+    "BotQuarantineStatus": {
+      "type": "object",
+      "properties": {
+        "isQuarantined": {
+          "type": "boolean",
+          "description": "Indicates whether the bot is currently quarantined."
+        },
+        "quarantineReason": {
+          "type": "string",
+          "description": "The reason why the bot was quarantined (null if not quarantined)."
+        },
+        "quarantineDate": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The date and time when the bot was quarantined (null if not quarantined)."
+        },
+        "lastModified": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The date and time when the quarantine status was last modified."
+        },
+        "modifiedBy": {
+          "type": "string",
+          "description": "The user who last modified the quarantine status."
+        }
+      },
+      "required": [
+        "isQuarantined"
+      ]
+    },
+    "QuarantineRequest": {
+      "type": "object",
+      "properties": {
+        "isQuarantined": {
+          "type": "boolean",
+          "description": "Set to true to quarantine the bot, false to unquarantine."
+        },
+        "reason": {
+          "type": "string",
+          "description": "Optional reason for the quarantine action."
+        }
+      },
+      "required": [
+        "isQuarantined"
+      ]
+    },
+    "QuarantineDetails": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "type": "string",
+          "description": "The reason for quarantining the bot.",
+          "x-ms-summary": "Quarantine Reason"
+        }
+      }
+    },
+    "ApiError": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code."
+            },
+            "message": {
+              "type": "string",
+              "description": "Error message."
+            },
+            "details": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string"
+                  },
+                  "message": {
+                    "type": "string"
+                  },
+                  "target": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "innerError": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "parameters": {},
+  "responses": {},
+  "securityDefinitions": {
+    "oauth2": {
+      "type": "oauth2",
+      "flow": "accessCode",
+      "tokenUrl": "https://login.windows.net/common/oauth2/authorize",
+      "scopes": {
+        "CopilotStudio.AdminActions.Invoke": "CopilotStudio.AdminActions.Invoke"
+      },
+      "authorizationUrl": "https://login.microsoftonline.com/common/oauth2/authorize"
+    }
+  },
+  "security": [
+    {
+      "oauth2": [
+        "CopilotStudio.AdminActions.Invoke"
+      ]
+    }
+  ],
+  "tags": [],
+  "x-ms-connector-metadata": [
+    {
+      "propertyName": "Website",
+      "propertyValue": "https://learn.microsoft.com/rest/api/power-platform/powervirtualagents/bots"
+    },
+    {
+      "propertyName": "Category",
+      "propertyValue": "Power Platform"
+    }
+  ]
+}
